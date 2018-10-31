@@ -5,11 +5,13 @@ Breeze comes with several optimization methods, located in `breeze.optimize` mod
 
 ## Root Finding
 
-`breeze.optimize.RootFinding` comes with the *find* method (similar to [fzero](https://fr.mathworks.com/help/matlab/ref/fzero.html) from Matlab or [root](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root.html#scipy.optimize.root) from python scipy) to find a root of a given function (should be `Double => Double`) from an initial estimate: 
+`breeze.optimize.RootFinding` object comes with the *find* method (similar to [fzero](https://fr.mathworks.com/help/matlab/ref/fzero.html) from Matlab or [root](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root.html#scipy.optimize.root) from python scipy) to find a root of a given function (should be `Double => Double`) from an initial estimate: 
 
 ```scala
+import breeze.optimize.RootFinding
 val f = (x: Double) => math.sin(x)
-Rootfinding.find(f, 3)
+scala> val x = RootFinding.find(f,3)
+x: Double = 3.1415926535897936
 ```
 A optional second estimate that should bracket the root with the first one can be given (otherwise this is adjusted automatically):
 
